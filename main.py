@@ -3,6 +3,7 @@ import string
 import customtkinter as ctk
 from tkinter import messagebox
 
+# fuçoes do gerenciador
 
 def gerar_senha():
     try:
@@ -208,14 +209,23 @@ def aplicar_tema(nome_tema):
         dropdown_hover_color=cores['botao']
     )
 
-#janela principal
+# JANELA PRINCIPAL
+ctk.set_appearance_mode("dark")
+
 root = ctk.CTk()
 root.title('Gerenciador de Senhas')
 root.geometry('580x470')
 root.resizable(width=False, height=False)
 
 #Widgets na janela principal
-ctk.CTkLabel(root, text='Gerenciador de Senhas', font=('bold', 22)).pack(pady=20, padx=20)
+label_titulo = ctk.CTkLabel(
+    root,
+    text='Gerenciador de Senhas',
+    font=('bold', 22)
+)
+
+label_titulo.pack(pady=15, padx=20)
+
 
 frame = ctk.CTkFrame(root)
 frame.pack(padx=20, fill='both', expand=True)
@@ -267,6 +277,47 @@ button_copiar.grid(row=5, column=2, pady=10, padx=(5, 20), sticky='ew')
 button_limpar = ctk.CTkButton(frame, text='limpar campos', command=limpar_campos)
 button_limpar.grid(row=6, column=0, columnspan=3, pady=10, padx=20, sticky='ew')
 
+# SELETOR DE TEMAS
+label_tema = ctk.CTkLabel(
+    frame,
+    text='Escolher tema:'
+)
+
+label_tema.grid(
+    row=7, column=0,
+    pady=15,
+    padx=(20, 5),
+    sticky='w'
+)
+
+menu_tema = ctk.CTkOptionMenu(
+    frame,
+    values=['Cinza', 'Verde', 'Azul', 'Vermelho'],
+    command=aplicar_tema
+)
+
+menu_tema.grid(
+    row=7, column=1,
+    columnspan=2,
+    pady=15,
+    padx=(5, 20),
+    sticky='ew'
+)
+# Creditos
+label_creditos = ctk.CTkLabel(
+    frame,
+    text='by @setprogramacao :: 2026 - por Martelos'
+)
+
+label_creditos.grid(
+    row=8,
+    column=0,
+    columnspan=3,
+    pady=(0, 10)
+)
 
 #iniciar aplicacao
+menu_tema.set('Cinza')
+aplicar_tema('Cinza')
+
 root.mainloop()
